@@ -287,7 +287,7 @@ class BotActivity : Activity() {
     }
 
     private fun startLoad() {
-        lastReload = System.currentTimeMillis(); attempts++
+        lastReload = System.currentTimeMillis(); attempts++; loadStart = lastReload
         web.loadUrl(store.url)
     }
 
@@ -352,8 +352,10 @@ class BotActivity : Activity() {
             if (now >= navPendingUntil && now - lastReload > limit) {
                 if (loading) { web.stopLoading(); timeouts++; log("تایم‌اوت لود (۶ ثانیه) مسیر=${Uri.parse(web.url ?: "").path}", "WARN")
                     if (noteFail("تایم‌اوت")) { lastReload = now; h.postDelayed(this, 150); return } }
-                lastReload = now; attempts++
-                web.reload()
+                lastReload = now; attempts++; loadStart = now
+                // اگر صفحه اصلاً شروع نشده بود، reload هیچ کاری نمی‌کند؛ باید آدرس را دوباره باز کرد
+                val cu = web.url
+                if (cu.isNullOrEmpty() || cu == "about:blank") web.loadUrl(store.url) else web.reload()
             }
             h.postDelayed(this, 150)
         }

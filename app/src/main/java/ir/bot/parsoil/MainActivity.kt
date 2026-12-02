@@ -113,9 +113,9 @@ class MainActivity : Activity() {
         v.addView(desk); v.addView(netSp); v.addView(smart)
         AlertDialog.Builder(this).setTitle("تنظیمات").setView(v).setPositiveButton("ذخیره") { _, _ ->
             store.url = url.text.toString().trim()
-            store.refreshSec = (sec.text.toString().toFloatOrNull() ?: 3f).coerceAtLeast(0.5f)
+            store.refreshSec = (Options.en(sec.text.toString()).replace('٫', '.').replace('،', '.').replace(',', '.').toFloatOrNull() ?: store.refreshSec).coerceAtLeast(0.5f)
             store.repo = repo.text.toString().trim()
-            store.startAt = st.text.toString().trim()
+            store.startAt = Options.en(st.text.toString().trim())
             store.desktop = desk.isChecked; store.net = netSp.selectedItemPosition; store.smart = smart.isChecked
         }.show()
     }
